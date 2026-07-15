@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepEd ILAW Lesson Planner & RPMS Alignment</title>
+    
+    <!-- External CSS & Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/libs/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght=0,600;1,400&family=Cinzel:wght=600&display=swap" rel="stylesheet">
+
+    <style>
+        body { 
+            background-color: #f1f5f9; 
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Google Docs style Workspace & Canvas */
+        .workspace-bg {
+            background-color: #f0f2f5;
+        }
+
+        /* Paper layout styling for A4 display - Strict Pageless Google Docs Style */
+        .document-preview {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #cbd5e1;
+            min-height: 29.7cm;
+            width: 21cm;
+            margin: 0 auto;
+            padding: 2.54cm; /* Standard 1-inch margins strictly enforced */
+            font-family: 'Times New Roman', Times, serif; /* DepEd standard formal font */
+            color: #000000;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        /* Table definitions matching formal DepEd structures with Blue Accents */
+        .ilaw-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 11pt;
+            line-height: 1.4;
+            border: 2px solid #1e3a8a; /* Deep blue border */
+        }
+        .ilaw-table th, .ilaw-table td {
+            border: 1.5px solid #1e3a8a; /* Deep blue border */
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+        .ilaw-table .section-header {
+            background-color: #1e3a8a !important; /* Solid blue background */
+            color: #ffffff !important; /* Bold white text */
+            font-weight: bold;
+            font-size: 11pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+        .ilaw-table .col-title {
+            width: 25%;
+            font-weight: bold;
+            background-color: #f8fafc;
+            color: #1e3a8a; /* Deep blue labels */
+        }
+        
+        /* Hide scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Integration highlights styling */
+        .integration-highlight {
+            border-left: 4px solid #f59e0b;
+            background-color: #fffbeb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @media print {
+            .workspace-bg { background-color: #ffffff !important; }
+            .document-preview {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+        }
+        
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Left Sidebar: Controls -->
+    <div class="w-[45%] bg-white shadow-2xl flex flex-col h-full z-10 border-r border-slate-200">
+        <!-- Brand Header -->
+        <div class="p-4 bg-gradient-to-r from-blue-900 to-indigo-950 text-white flex items-center justify-between shadow-md">
+            <div>
+                <h1 class="text-md font-extrabold flex items-center gap-2 tracking-tight">
+                    <i class="fas fa-edit text-yellow-400"></i> ILAW Planner Plus
+                </h1>
+                <p class="text-[10px] text-indigo-200 font-semibold tracking-wider uppercase">DEPED REGION IX • SIBUGAY</p>
+                <p class="text-[9px] text-yellow-400 font-bold tracking-wider mt-0.5 uppercase">Developer: Cristopher S. Cainglet</p>
+            </div>
+            <button onclick="loadAnimationDemo()" class="bg-indigo-700 hover:bg-indigo-600 text-white text-[10px] font-bold py-1.5 px-2.5 rounded shadow-md transition duration-150 flex items-center gap-1">
+                <i class="fas fa-file-import"></i> Reset Demo
+            </button>
+        </div>
+
+        <!-- Input Container Scroll Area -->
+        <div class="p-4 overflow-y-auto flex-1 space-y-5 no-scrollbar bg-slate-50">
+            
+            <!-- Class Context -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-school"></i> Class Context
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Grade Level</label>
+                        <select id="gradeLevel" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
+                            <option>Kindergarten</option>
+                            <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                            <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+                            <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+                            <option>Grade 11</option><option value="Grade 12" selected>Grade 12</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Subject</label>
+                        <select id="subject" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
+                            <option>English</option><option>Mathematics</option><option>Science</option>
+                            <option>Filipino</option><option>Araling Panlipunan</option><option>MAPEH</option>
+                            <option>TLE/TVL</option><option>Values Education</option>
+                            <option value="ANIMATION" selected>ANIMATION (TVL)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Term/Quarter</label>
+                        <select id="term" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
+                            <option value="TERM 1" selected>Quarter 1 / Term 1</option>
+                            <option value="TERM 2">Quarter 2 / Term 2</option>
+                            <option value="TERM 3">Quarter 3 / Term 3</option>
+                            <option value="TERM 4">Quarter 4 / Term 4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Week</label>
+                        <select id="week" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
+                            <option selected>Week 1</option><option>Week 2</option><option>Week 3</option><option>Week 4</option>
+                            <option>Week 5</option><option>Week 6</option><option>Week 7</option><option>Week 8</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Number of Days</label>
+                        <select id="numDays" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
+                            <option selected>1 Day</option><option>2 Days</option><option>3 Days</option><option>4 Days</option><option>5 Days</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Session Duration</label>
+                        <select id="numHours" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
+                            <option>1 Hour</option><option>1.5 Hours</option><option>2 Hours</option><option>3 Hours</option>
+                            <option>4 Hours</option><option>5 Hours</option><option selected>6 Hours</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Specifications -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-book-open"></i> Lesson Specifications
+                </h2>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-700">Topic / Lesson Title</label>
+                    <input type="text" id="topic" oninput="generatePreview()" placeholder="e.g., Asset Workflow in Animation" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-700">Learning Competency (MELC)</label>
+                    <textarea id="melc" rows="2.5" oninput="generatePreview()" placeholder="Describe the MELC targeted in this session..." class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-end mb-1">
+                        <label class="block text-xs font-semibold text-slate-700">Learning Objectives</label>
+                        <span class="text-[9px] text-blue-600 italic">Leave blank to auto-generate Bloom's levels</span>
+                    </div>
+                    <textarea id="objectives" rows="3" oninput="generatePreview()" placeholder="Optionally input your objectives. Blank = Auto-create Cognitive, Psychomotor, and Affective targets." class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <!-- Integration Instructions -->
+                <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <label class="block text-xs font-semibold mb-1 text-blue-900 flex items-center gap-1.5">
+                        <i class="fas fa-lightbulb text-blue-600"></i> Additional Activity Integration / Instructions
+                    </label>
+                    <textarea id="additionalInstructions" rows="2.5" oninput="generatePreview()" placeholder="e.g., Integrate in Numeracy and literacy in Lesson Discussion. Highlight standard in lesson plan." class="w-full border border-blue-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500 bg-white"></textarea>
+                </div>
+            </div>
+
+            <!-- Output Settings -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-language"></i> Language Settings
+                </h2>
+                <div>
+                    <label class="block text-xs font-semibold mb-1 text-slate-700">Output Language</label>
+                    <select id="outputLanguage" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                        <option value="ENGLISH" selected>ENGLISH</option>
+                        <option value="FILIPINO">FILIPINO</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Professional Details & RPMS Settings -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-award"></i> RPMS Observation Settings
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Teacher Position</label>
+                        <select id="teacherPosition" class="w-full border rounded-lg p-2 text-xs bg-indigo-50 focus:ring-2 focus:ring-indigo-500">
+                            <option value="">Select Position</option>
+                            <option value="T1-7" selected>TEACHER I - VII</option>
+                            <option value="MT1-2">MASTER TEACHER I - II</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Observation Cycle</label>
+                        <select id="obsCycle" class="w-full border rounded-lg p-2 text-xs bg-indigo-50 focus:ring-2 focus:ring-indigo-500">
+                            <option value="none">Not an Observation Class</option>
+                            <option value="CO1" selected>CLASS OBSERVATION 1</option>
+                            <option value="CO2">CLASS OBSERVATION 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Indicators Box on sidebar -->
+                <div id="indicatorsContainer" class="hidden p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-xs transition-all duration-200">
+                    <h3 class="font-bold text-yellow-800 mb-2 flex items-center gap-1.5">
+                        <i class="fas fa-crosshairs text-yellow-600"></i> Target PPST / RPMS Indicators:
+                    </h3>
+                    <ul id="indicatorsList" class="list-disc pl-4 text-yellow-950 space-y-1.5">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Assessment Settings -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-clipboard-check"></i> Assessment Settings
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Assessment Type</label>
+                        <select id="assessmentType" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                            <option value="Multiple Choice" selected>Multiple Choice</option>
+                            <option value="Q and A">Q and A (Identification/Essay)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Number of Items</label>
+                        <select id="assessmentItems" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-indigo-500">
+                            <option value="3">3 Items</option>
+                            <option value="5" selected>5 Items</option>
+                            <option value="10">10 Items</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signatories Settings -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5 border-b pb-2">
+                    <i class="fas fa-file-signature"></i> Signatories
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Prepared by (Name)</label>
+                        <input type="text" id="teacherName" oninput="generatePreview()" placeholder="e.g. Cristopher S. Cainglet" class="w-full border rounded-lg p-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Position</label>
+                        <input type="text" id="teacherPositionTitle" oninput="generatePreview()" placeholder="e.g. Teacher II" class="w-full border rounded-lg p-2 text-xs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Checked by (Name)</label>
+                        <input type="text" id="checkerName" oninput="generatePreview()" placeholder="e.g. Maria Clara" class="w-full border rounded-lg p-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-slate-700">Position</label>
+                        <input type="text" id="checkerPositionTitle" oninput="generatePreview()" placeholder="e.g. Master Teacher I" class="w-full border rounded-lg p-2 text-xs">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons Footer -->
+        <div class="p-3 bg-slate-100 border-t border-slate-200 grid grid-cols-2 gap-2">
+            <button onclick="generatePreview()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 px-3 rounded-lg shadow transition duration-150 flex items-center justify-center gap-1.5 text-xs">
+                <i class="fas fa-magic"></i> Apply Changes
+            </button>
+            <button onclick="generateLessonWithAI()" id="aiGenBtn" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2 px-3 rounded-lg shadow transition duration-150 flex items-center justify-center gap-1.5 text-xs">
+                <i class="fas fa-robot animate-pulse"></i> AI Auto-Align
+            </button>
+            <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+                <i class="fas fa-file-word"></i> Word (DOCX)
+            </button>
+            <button onclick="downloadPDF()" class="bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+                <i class="fas fa-file-pdf"></i> PDF Export
+            </button>
+            <button onclick="downloadPPT()" class="col-span-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1 transition">
+                <i class="fas fa-file-powerpoint"></i> Build Presentation (PPTX)
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Sidebar: Interactive Live Preview Document (Google Docs Style Workspace) -->
+    <div class="w-[55%] workspace-bg overflow-y-auto p-6 relative flex flex-col items-center">
+        
+        <!-- Live Page Badge Toolbar -->
+        <div class="w-full max-w-[21cm] mb-4 flex justify-between items-center z-10 font-sans">
+            <div id="pageCountBadge" class="bg-white px-3 py-1.5 rounded-full shadow-sm text-xs font-semibold text-slate-700 border border-slate-200 flex items-center gap-2 transition-all">
+                <i class="fas fa-file-alt text-blue-500"></i> Calculated A4 Sheets
+            </div>
+            <div class="bg-white px-3 py-1.5 rounded-full shadow-sm text-[10px] font-semibold text-slate-700 border border-slate-200 flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                <span>DepEd ILAW Standard Formatted</span>
+            </div>
+        </div>
+
+        <!-- Custom Notification Popups for actions -->
+        <div id="toastMessage" class="hidden absolute top-16 left-1/2 transform -translate-x-1/2 bg-slate-900/90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl z-50 flex items-center gap-2">
+            <!-- Dynamic toast content -->
+        </div>
+
+        <!-- The Google Doc Page Container -->
+        <div id="pagesWrapper" class="flex flex-col items-center w-full max-w-[21cm] bg-transparent">
+            <div id="printArea" class="document-preview shadow-lg">
+                <!-- Header Section -->
+                <div class="flex items-center justify-between mb-4 border-b-2 border-black pb-4">
+                    <img src="https://drive.google.com/uc?export=view&id=1tDrTHF0sXN8AfRhF9DVtfp7z5-cJGTSD" 
+                         alt="Surabay National High School Header" 
+                         class="w-full h-auto object-contain" 
+                         id="headerImage"
+                         crossorigin="anonymous"
+                         onerror="this.onerror=null; this.src='SNHS-STAND%20ALONE%20HEADING_2.png';">
+                </div>
+                
+                <h2 id="lessonFrameworkHeader" class="text-center text-sm font-bold mt-2 mb-4 underline uppercase tracking-widest text-slate-900 font-serif">LESSON PLAN FOR TEACHERS (ILAW FRAMEWORK)</h2>
+
+                <!-- Dynamic ILAW Table Content Wrapper -->
+                <div id="previewContent">
+                    <!-- Dynamic standard content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High-Fidelity Target PPST / RPMS Indicators Map (Specifically for Teacher I - VII and Master Teacher I - II)
+        const rpmsIndicators = {
+            "T1-7": {
+                "CO1": [
+                    { code: "PPST 1.1.2", desc: "Apply knowledge of content within and across curriculum teaching areas." },
+                    { code: "PPST 1.4.2", desc: "Use a range of teaching strategies that enhance learner achievement in literacy and numeracy skills." },
+                    { code: "PPST 1.5.2", desc: "Apply a range of teaching strategies to develop critical and creative thinking, as well as other higher-order thinking skills." },
+                    { code: "PPST 1.6.2", desc: "Display proficient use of Mother Tongue, Filipino and English to facilitate teaching and learning." }
+                ],
+                "CO2": [
+                    { code: "PPST 2.1.2", desc: "Establish safe and secure learning environments to enhance learning through the consistent implementation of policies, guidelines and procedures." },
+                    { code: "PPST 2.2.2", desc: "Maintain learning environments that promote fairness, respect and care to encourage learning." }
+                ]
+            },
+            "MT1-2": {
+                "CO1": [
+                    { code: "PPST 1.1.3", desc: "Model effective applications of content knowledge within and across curriculum teaching areas." },
+                    { code: "PPST 1.4.3", desc: "Evaluate with colleagues the effectiveness of teaching strategies that promote literacy and numeracy." },
+                    { code: "PPST 1.5.3", desc: "Lead colleagues in the design, evaluation and implementation of teaching strategies that develop critical thinking." }
+                ],
+                "CO2": [
+                    { code: "PPST 2.1.3", desc: "Model effective strategies that ensure safe and secure learning environments." },
+                    { code: "PPST 2.2.3", desc: "Model and share effective practices to foster learning environments that promote fairness, respect and care." }
+                ]
+            }
+        };
+
+        // --- Custom UI Utilities ---
+        function showNotification(text, icon = "fa-check-circle") {
+            const toast = document.getElementById('toastMessage');
+            toast.innerHTML = `<i class="fas ${icon}"></i> <span>${text}</span>`;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        const posSelect = document.getElementById('teacherPosition');
+        const cycleSelect = document.getElementById('obsCycle');
+        const indContainer = document.getElementById('indicatorsContainer');
+        const indList = document.getElementById('indicatorsList');
+
+        function updateIndicators() {
+            const pos = posSelect.value;
+            const cycle = cycleSelect.value;
+
+            if (pos && cycle !== 'none') {
+                const data = rpmsIndicators[pos];
+                if (data && data[cycle]) {
+                    const listItems = data[cycle].map(ind => 
+                        `<li><strong class="text-slate-900">${ind.code}:</strong> ${ind.desc}</li>`
+                    ).join('');
+                    indList.innerHTML = listItems;
+                    indContainer.classList.remove('hidden');
+                } else {
+                    indContainer.classList.add('hidden');
+                }
+            } else {
+                indContainer.classList.add('hidden');
+            }
+            generatePreview();
+        }
+
+        posSelect.addEventListener('change', updateIndicators);
+        cycleSelect.addEventListener('change', updateIndicators);
+
+        // --- STREAMING_CHUNK: Loading Default Animation 12 Demo Values... ---
+        function loadAnimationDemo() {
+            document.getElementById('gradeLevel').value = "Grade 12";
+            document.getElementById('subject').value = "ANIMATION";
+            document.getElementById('term').value = "TERM 1";
+            document.getElementById('week').value = "Week 1";
+            document.getElementById('numDays').value = "1 Day";
+            document.getElementById('numHours').value = "6 Hours";
+            document.getElementById('topic').value = "Asset Workflow in Animation";
+            
+            document.getElementById('melc').value = "Identify the materials, equipment, software, and personnel needed in an animation project (CS_ICTAN9-12AL-Ia-b-1).";
+            
+            document.getElementById('objectives').value = 
+                "By the end of the lesson, learners will be able to:\n" +
+                "• [Cognitive] Identify materials, equipment, and software used in digital animation asset pipelines.\n" +
+                "• [Psychomotor] Complete a standard animation job-order form with 100% accuracy.\n" +
+                "• [Affective] Value the commercial impact of resource efficiency in high-pressure animation studio setups.";
+
+            document.getElementById('additionalInstructions').value = 
+                "Integrate in Numeracy and literacy in Lesson Discussion. Compute rendering budgets using frame formulas and highlight critical pipeline paths.";
+            
+            document.getElementById('teacherPosition').value = "T1-7";
+            document.getElementById('obsCycle').value = "CO1";
+            document.getElementById('outputLanguage').value = "ENGLISH";
+            document.getElementById('assessmentType').value = "Multiple Choice";
+            document.getElementById('assessmentItems').value = "5";
+
+            // Signatories details
+            document.getElementById('teacherName').value = "Cristopher S. Cainglet";
+            document.getElementById('teacherPositionTitle').value = "Teacher II";
+            document.getElementById('checkerName').value = "Juan Dela Cruz";
+            document.getElementById('checkerPositionTitle').value = "Master Teacher I";
+
+            updateIndicators();
+            showNotification("Loaded 'Lesson Plan - ANIMATION 12.docx' Defaults!", "fa-file-import");
+        }
+
+        // --- STREAMING_CHUNK: Executing AI Core Integration Engine... ---
+        async function generateLessonWithAI() {
+            const topic = document.getElementById('topic').value;
+            const melc = document.getElementById('melc').value;
+            if (!topic) {
+                showNotification("Please enter a Topic before running the AI Generator.", "fa-exclamation-triangle");
+                return;
+            }
+
+            const btn = document.getElementById('aiGenBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Aligning...`;
+            btn.disabled = true;
+            showNotification("AI is aligning lesson pipeline directly to MELC...", "fa-robot");
+
+            const grade = document.getElementById('gradeLevel').value;
+            const subject = document.getElementById('subject').value;
+            const term = document.getElementById('term').value;
+            const duration = `${document.getElementById('numDays').value} / ${document.getElementById('numHours').value}`;
+            const language = document.getElementById('outputLanguage').value;
+            const additionalText = document.getElementById('additionalInstructions').value;
+            const pos = document.getElementById('teacherPosition').value;
+            const cycle = document.getElementById('obsCycle').value;
+            const assessmentType = document.getElementById('assessmentType').value;
+            const assessmentItems = document.getElementById('assessmentItems').value;
+            
+            let activeCodes = "None";
+            if (pos && cycle !== 'none' && rpmsIndicators[pos] && rpmsIndicators[pos][cycle]) {
+                activeCodes = rpmsIndicators[pos][cycle].map(i => i.code + ": " + i.desc).join(", ");
+            }
+
+            const prompt = `Act as an elite DepEd curriculum development consultant. Design a highly detailed, aligned lesson plan.
+            Topic: ${topic}
+            MELC: ${melc}
+            Grade: ${grade}
+            Subject: ${subject}
+            Session Duration: ${duration}
+            Output Language: ${language}
+            Assessment Type: ${assessmentType} (${assessmentItems} items)
+            Target PPST/RPMS Indicators: ${activeCodes}
+            Additional Integration Instructions: ${additionalText}
+
+            STRICT PIPELINE ALIGNMENT RULE:
+            Every lesson segment, teacher dialogue cue, student outcome, and assessment item MUST directly reference the context of "${topic}", "${melc}", and actively implement "${additionalText}".
+            
+            LANGUAGE RULE:
+            If Output Language is FILIPINO, translate ALL generated content, including headers, teacher scripts, learner responses, and assessments, into fluent Filipino/Tagalog.
+
+            Respond strictly in valid JSON format with this structure:
+            {
+                "objectives": "Cognitive, Psychomotor, and Affective objectives aligned to topic",
+                "preLesson": "Realistic engagement scenario and teacher priming script",
+       
