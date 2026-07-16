@@ -114,7 +114,7 @@
                 <p class="text-[9px] text-yellow-400 font-bold tracking-wider mt-0.5 uppercase">Developer: Cristopher S. Cainglet</p>
             </div>
             <button onclick="loadAnimationDemo()" class="bg-indigo-700 hover:bg-indigo-600 text-white text-[10px] font-bold py-1.5 px-2.5 rounded shadow-md transition duration-150 flex items-center gap-1">
-                <i class="fas fa-file-import"></i> Reset Demo
+                <i class="fas fa-file-import"></i> Load Sample
             </button>
         </div>
 
@@ -451,19 +451,14 @@
             document.getElementById('term').value = "TERM 1";
             document.getElementById('week').value = "Week 1";
             document.getElementById('numDays').value = "1 Day";
-            document.getElementById('numHours').value = "6 Hours";
+            document.getElementById('numHours').value = "1 Hour";
             document.getElementById('topic').value = "Asset Workflow in Animation";
             
             document.getElementById('melc').value = "Identify the materials, equipment, software, and personnel needed in an animation project (CS_ICTAN9-12AL-Ia-b-1).";
             
-            document.getElementById('objectives').value = 
-                "By the end of the lesson, learners will be able to:\n" +
-                "• [Cognitive] Identify materials, equipment, and software used in digital animation asset pipelines.\n" +
-                "• [Psychomotor] Complete a standard animation job-order form with 100% accuracy.\n" +
-                "• [Affective] Value the commercial impact of resource efficiency in high-pressure animation studio setups.";
+            document.getElementById('objectives').value = "";
 
-            document.getElementById('additionalInstructions').value = 
-                "Integrate in Numeracy and literacy in Lesson Discussion. Compute rendering budgets using frame formulas and highlight critical pipeline paths.";
+            document.getElementById('additionalInstructions').value = "Integrate in Numeracy and literacy in Lesson Discussion. Compute rendering budgets using frame formulas and highlight critical pipeline paths.";
             
             document.getElementById('teacherPosition').value = "T1-7";
             document.getElementById('obsCycle').value = "CO1";
@@ -472,13 +467,13 @@
             document.getElementById('assessmentItems').value = "5";
 
             // Signatories details
-            document.getElementById('teacherName').value = "Cristopher S. Cainglet";
-            document.getElementById('teacherPositionTitle').value = "Teacher II";
-            document.getElementById('checkerName').value = "Juan Dela Cruz";
-            document.getElementById('checkerPositionTitle').value = "Master Teacher I";
+            document.getElementById('teacherName').value = "";
+            document.getElementById('teacherPositionTitle').value = "";
+            document.getElementById('checkerName').value = "";
+            document.getElementById('checkerPositionTitle').value = "";
 
             updateIndicators();
-            showNotification("Loaded 'Lesson Plan - ANIMATION 12.docx' Defaults!", "fa-file-import");
+            showNotification("Sample content loaded.", "fa-file-import");
         }
 
         // --- STREAMING_CHUNK: Executing AI Core Integration Engine... ---
@@ -1113,7 +1108,7 @@
         }
 
         window.onload = function() {
-            loadAnimationDemo();
+            // Keep the form empty until the user explicitly clicks the reset/demo button.
         };
     </script>
 </body>
