@@ -139,7 +139,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold mb-1 text-slate-700">Subject</label>
-                        <select id="subject" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
+                        <select id="subject" class="w-full border rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500">
                             <option>English</option><option>Mathematics</option><option>Science</option>
                             <option>Filipino</option><option>Araling Panlipunan</option><option>MAPEH</option>
                             <option>TLE/TVL</option><option>Values Education</option>
@@ -152,10 +152,10 @@
                     <div>
                         <label class="block text-xs font-semibold mb-1 text-slate-700">Term/Quarter</label>
                         <select id="term" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
-                            <option value="TERM 1" selected>Quarter 1 / Term 1</option>
-                            <option value="TERM 2">Quarter 2 / Term 2</option>
-                            <option value="TERM 3">Quarter 3 / Term 3</option>
-                            <option value="TERM 4">Quarter 4 / Term 4</option>
+                            <option value="TERM 1" selected>Term 1</option>
+                            <option value="TERM 2">Term 2</option>
+                            <option value="TERM 3">Term 3</option>
+                            <option value="TERM 4">Term 4</option>
                         </select>
                     </div>
                     <div>
@@ -318,11 +318,8 @@
 
         <!-- Action Buttons Footer -->
         <div class="p-3 bg-slate-100 border-t border-slate-200 grid grid-cols-2 gap-2">
-            <button onclick="generatePreview()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-2 px-3 rounded-lg shadow transition duration-150 flex items-center justify-center gap-1.5 text-xs">
-                <i class="fas fa-magic"></i> Apply Changes
-            </button>
-            <button onclick="generateLessonWithAI()" id="aiGenBtn" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2 px-3 rounded-lg shadow transition duration-150 flex items-center justify-center gap-1.5 text-xs">
-                <i class="fas fa-robot animate-pulse"></i> AI Auto-Align
+            <button onclick="generateLessonWithAI()" id="aiGenBtn" class="col-span-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2.5 px-3 rounded-lg shadow transition duration-150 flex items-center justify-center gap-1.5 text-sm w-full">
+                <i class="fas fa-robot animate-pulse"></i> GENERATE MY LESSON PLAN
             </button>
             <button onclick="downloadWord()" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
                 <i class="fas fa-file-word"></i> Word (DOCX)
@@ -419,6 +416,7 @@
         const cycleSelect = document.getElementById('obsCycle');
         const indContainer = document.getElementById('indicatorsContainer');
         const indList = document.getElementById('indicatorsList');
+        let autoAlignTimer = null;
 
         function updateIndicators() {
             const pos = posSelect.value;
@@ -443,6 +441,33 @@
 
         posSelect.addEventListener('change', updateIndicators);
         cycleSelect.addEventListener('change', updateIndicators);
+
+        function triggerAutoAlign() {
+            if (autoAlignTimer) clearTimeout(autoAlignTimer);
+            autoAlignTimer = setTimeout(() => {
+                const topic = document.getElementById('topic').value.trim();
+                const melc = document.getElementById('melc').value.trim();
+                const objectives = document.getElementById('objectives').value.trim();
+                const additionalText = document.getElementById('additionalInstructions').value.trim();
+                const subject = document.getElementById('subject').value;
+                const grade = document.getElementById('gradeLevel').value;
+
+                if (!topic || !melc || !subject || !grade) return;
+
+                const hasManualInputs = topic || melc || objectives || additionalText;
+                if (!hasManualInputs) return;
+
+                generatePreview();
+            }, 400);
+        }
+
+        ['topic', 'melc', 'objectives', 'additionalInstructions', 'gradeLevel', 'outputLanguage', 'teacherPosition', 'obsCycle', 'numDays', 'numHours'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', triggerAutoAlign);
+                el.addEventListener('change', triggerAutoAlign);
+            }
+        });
 
         // --- STREAMING_CHUNK: Loading Default Animation 12 Demo Values... ---
         function loadAnimationDemo() {
@@ -631,12 +656,7 @@
             // Set document header
             document.getElementById('lessonFrameworkHeader').innerText = t.title;
 
-            if (!objectives.trim() && !aiData) {
-                objectives = isFilipino 
-                    ? `Sa pagtatapos ng aralin, ang mga mag-aaral ay inaasahang:\n• [Kognitibo] Mailalarawan ang proseso ng asset workflow para sa ${topic}.\n• [Saykomotor] Makagagawa ng tsart para sa alokasyon ng badyet.\n• [Apektibo] Mapapahalagahan ang tamang pagpili ng software.` 
-                    : `By the end of the lesson, learners will be able to:\n• [Cognitive] Describe pipeline asset workflow steps for ${topic}.\n• [Psychomotor] Create structured task allocation charts aligned to budget models.\n• [Affective] Advocate for optimal software selection based on hardware limitations.`;
-                document.getElementById('objectives').value = objectives;
-            } else if (aiData) {
+            if (aiData) {
                 objectives = aiData.objectives;
             }
 
