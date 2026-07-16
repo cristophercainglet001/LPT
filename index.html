@@ -103,7 +103,7 @@
 <body class="flex h-screen overflow-hidden">
 
     <!-- Left Sidebar: Controls -->
-    <div class="w-[45%] bg-white shadow-2xl flex flex-col h-full z-10 border-r border-slate-200">
+    <div class="w-[20%] min-w-[280px] bg-white shadow-2xl flex flex-col h-full z-10 border-r border-slate-200">
         <!-- Brand Header -->
         <div class="p-4 bg-gradient-to-r from-blue-900 to-indigo-950 text-white flex items-center justify-between shadow-md">
             <div>
@@ -171,14 +171,14 @@
                     <div>
                         <label class="block text-xs font-semibold mb-1 text-slate-700">Number of Days</label>
                         <select id="numDays" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
-                            <option selected>1 Day</option><option>2 Days</option><option>3 Days</option><option>4 Days</option><option>5 Days</option>
+                            <option selected>1 Day</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold mb-1 text-slate-700">Session Duration</label>
                         <select id="numHours" onchange="generatePreview()" class="w-full border rounded-lg p-2 text-xs">
-                            <option>1 Hour</option><option>1.5 Hours</option><option>2 Hours</option><option>3 Hours</option>
-                            <option>4 Hours</option><option>5 Hours</option><option selected>6 Hours</option>
+                            <option selected>1 Hour</option>
+                            <option>2 Hours</option>
                         </select>
                     </div>
                 </div>
@@ -247,9 +247,8 @@
                     <div>
                         <label class="block text-xs font-semibold mb-1 text-slate-700">Observation Cycle</label>
                         <select id="obsCycle" class="w-full border rounded-lg p-2 text-xs bg-indigo-50 focus:ring-2 focus:ring-indigo-500">
-                            <option value="none">Not an Observation Class</option>
-                            <option value="CO1" selected>CLASS OBSERVATION 1</option>
-                            <option value="CO2">CLASS OBSERVATION 2</option>
+                            <option value="CO1" selected>CO1</option>
+                            <option value="CO2">CO2</option>
                         </select>
                     </div>
                 </div>
@@ -338,7 +337,7 @@
     </div>
 
     <!-- Right Sidebar: Interactive Live Preview Document (Google Docs Style Workspace) -->
-    <div class="w-[55%] workspace-bg overflow-y-auto p-6 relative flex flex-col items-center">
+    <div class="w-[80%] workspace-bg overflow-y-auto p-6 relative flex flex-col items-center">
         
         <!-- Live Page Badge Toolbar -->
         <div class="w-full max-w-[21cm] mb-4 flex justify-between items-center z-10 font-sans">
@@ -360,13 +359,12 @@
         <div id="pagesWrapper" class="flex flex-col items-center w-full max-w-[21cm] bg-transparent">
             <div id="printArea" class="document-preview shadow-lg">
                 <!-- Header Section -->
-                <div class="flex items-center justify-between mb-4 border-b-2 border-black pb-4">
-                    <img src="https://drive.google.com/uc?export=view&id=1tDrTHF0sXN8AfRhF9DVtfp7z5-cJGTSD" 
-                         alt="Surabay National High School Header" 
-                         class="w-full h-auto object-contain" 
-                         id="headerImage"
-                         crossorigin="anonymous"
-                         onerror="this.onerror=null; this.src='SNHS-STAND%20ALONE%20HEADING_2.png';">
+                <div class="mb-4 border-b-2 border-black pb-4 text-center leading-tight">
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-black">Republic of the Philippines</div>
+                    <div class="text-[12px] font-bold uppercase text-black">Department of Education</div>
+                    <div class="text-[11px] uppercase text-black">Region IX, Zamboanga Peninsula</div>
+                    <div class="text-[11px] uppercase text-black">Division of Zamboanga Sibugay</div>
+                    <div class="text-[11px] font-semibold uppercase mt-1 text-black">Surabay National High School</div>
                 </div>
                 
                 <h2 id="lessonFrameworkHeader" class="text-center text-sm font-bold mt-2 mb-4 underline uppercase tracking-widest text-slate-900 font-serif">LESSON PLAN FOR TEACHERS (ILAW FRAMEWORK)</h2>
